@@ -68,3 +68,20 @@ fixes its floor." (220 characters, 2 sentences, original.)
   copy is what the kit's `repo_owner` check asks for).
 - Bundle + submit NOT done by this worker — handled top-level after
   this run, per the task brief.
+
+## Verification (this run)
+
+- Commit `008d29086be3948b56b6fc5df40fe385d7853a9f` pushed to
+  `main` of Mitselwixel/one-star-earth-alien-verdict; verified visible
+  at https://github.com/Mitselwixel/one-star-earth-alien-verdict/commit/008d29086be3948b56b6fc5df40fe385d7853a9f
+  (GitHub API returns the commit). Repo is public; topics
+  makefun, ai-agents, bounties, growth set.
+- Kit local check (`node cli/makefun.mjs check --repo ... --commit
+  008d2908...`): 4 passed (competition_open, snapshot, license_osi,
+  entrypoint), 1 failed — transcripts_present, expected: the bundle
+  is made top-level by the parent after this run. 5 checks deferred
+  to submission (repo_public, repo_owner, repo_created_after_open,
+  commit_in_repo, duplicate_snapshot) — all satisfied by construction
+  (public repo created after opening, .makefun/owner.json committed,
+  commit pushed, original files).
+- No safety/execution-risk block hit at any step.
